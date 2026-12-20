@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121118">
+  <title>𝔥𝔦𝔪𝔰𝔢𝔩𝔣</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --bg: #121118;
+      --surface: #181722;
+      --text: #ece9f3;
+      --muted: #9b95ad;
+      --rule: #2b283b;
+      --accent: #b89cff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--rule);
+      text-underline-offset: 4px;
+    }
+
+    a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    /* Top Banner with Bottom Fade */
+    .banner-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(220px, 34vw, 360px);
+      overflow: hidden;
+      margin-bottom: -36px;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+      -webkit-mask-image: linear-gradient(to bottom, #000 42%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 42%, transparent 100%);
+    }
+
+    .banner-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(18, 17, 24, 0) 35%,
+        rgba(18, 17, 24, 0.72) 78%,
+        var(--bg) 100%
+      );
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(760px, calc(100% - 32px));
+      margin: 0 auto 72px;
+    }
+
+    .top {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .pfp {
+      width: 88px;
+      height: 88px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--rule);
+      flex: none;
+      background: var(--surface);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-family: "Syne", sans-serif;
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.05;
+      font-weight: 800;
+    }
+
+    .bio {
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-family: "Syne", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .track-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .track-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .track-meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .kv {
+      margin: 0;
+    }
+
+    .kv div {
+      margin-bottom: 12px;
+    }
+
+    .kv dt {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kv dd {
+      margin: 2px 0 0;
+      font-weight: 500;
+    }
+
+    blockquote {
+      margin: 0;
+      padding-left: 16px;
+      border-left: 2px solid var(--accent);
+      font-family: "Syne", sans-serif;
+      font-size: clamp(18px, 3vw, 24px);
+      line-height: 1.3;
+      font-weight: 600;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .banner-wrap {
+        height: 190px;
+        margin-bottom: -24px;
+      }
+
+      .top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .track-list li {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner-wrap" aria-hidden="true">
+    <img class="banner-img" src="banner.webp" alt="">
+    <div class="banner-fade"></div>
+  </div>
+
+  <main class="page">
+    <header class="top">
+      <img class="pfp" src="pfp.webp" alt="Profile picture">
+      <div>
+        <h1>𝔥𝔦𝔪𝔰𝔢𝔩𝔣</h1>
+        <p class="bio">just a corner of the internet. music, games, and whatever else i'm into.</p>
+        <div class="pills">
+          <span>he/him</span>
+          <span>·</span>
+          <span>Luciano</span>
+          <span>·</span>
+          <span>usually listening to music</span>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>on repeat</h2>
+      <ul class="track-list">
+        <li>
+          <span><strong>Race</strong> <span class="track-meta">— Alex G</span></span>
+          <a href="https://open.spotify.com/search/Alex%20G%20Race" target="_blank" rel="noopener">spotify</a>
+        </li>
+        <li>
+          <span><strong>Solifican12</strong> <span class="track-meta">— Milo J</span></span>
+          <a href="https://open.spotify.com/search/Milo%20J%20Solifican12" target="_blank" rel="noopener">spotify</a>
+        </li>
+        <li>
+          <span><strong>Sorry</strong> <span class="track-meta">— Alex G</span></span>
+          <a href="https://open.spotify.com/search/Alex%20G%20Sorry" target="_blank" rel="noopener">spotify</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="two-col">
+      <div>
+        <h2>basics</h2>
+        <dl class="kv">
+          <div><dt>name</dt><dd>Luciano</dd></div>
+          <div><dt>goes by</dt><dd>𝔥𝔦𝔪𝔰𝔢𝔩𝔣</dd></div>
+          <div><dt>game</dt><dd>Counter-Strike 1.6</dd></div>
+          <div><dt>music</dt><dd>Alex G</dd></div>
+        </dl>
+      </div>
+
+      <div>
+        <h2>favourites</h2>
+        <dl class="kv">
+          <div><dt>shows</dt><dd>The Mentalist / Dexter</dd></div>
+          <div><dt>game</dt><dd>Counter-Strike 1.6</dd></div>
+          <div><dt>artist</dt><dd>Alex G</dd></div>
+          <div><dt>comfort</dt><dd>my girlfriend</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <h2>line i like</h2>
+      <blockquote>“The only power people have over you is the amount you give them.”</blockquote>
+    </section>
+
+    <section>
+      <h2>elsewhere</h2>
+      <div class="links">
+        <a href="https://discord.com/users/1153401489566466260" target="_blank" rel="noopener">discord</a>
+        <a href="https://www.roblox.com/users/5657285594/profile" target="_blank" rel="noopener">roblox</a>
+        <a href="https://open.spotify.com/user/31zebsawiswgaqav7266qht4q6u4" target="_blank" rel="noopener">spotify</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>𝔥𝔦𝔪𝔰𝔢𝔩𝔣</span>
+      <span>updated whenever</span>
+    </footer>
+  </main>
+</body>
+</html>
