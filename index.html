@@ -157,18 +157,11 @@
       font-size: 13px;
     }
 
-    .two-col {
+    .kv {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .kv {
+      gap: 12px 24px;
       margin: 0;
-    }
-
-    .kv div {
-      margin-bottom: 12px;
     }
 
     .kv dt {
@@ -218,7 +211,7 @@
         align-items: flex-start;
       }
 
-      .two-col {
+      .kv {
         grid-template-columns: 1fr;
       }
 
@@ -244,12 +237,20 @@
         <div class="pills">
           <span>he/him</span>
           <span>·</span>
-          <span>Luciano</span>
-          <span>·</span>
           <span>usually listening to music</span>
         </div>
       </div>
     </header>
+
+    <section>
+      <h2>about &amp; favourites</h2>
+      <dl class="kv">
+        <div><dt>name</dt><dd>Luciano</dd></div>
+        <div><dt>comfort</dt><dd>my girlfriend</dd></div>
+        <div><dt>shows</dt><dd>The Mentalist / Dexter</dd></div>
+        <div><dt>game</dt><dd>Counter-Strike 1.6</dd></div>
+      </dl>
+    </section>
 
     <section>
       <h2>on repeat</h2>
@@ -267,28 +268,6 @@
           <a href="https://open.spotify.com/search/Alex%20G%20Sorry" target="_blank" rel="noopener">spotify</a>
         </li>
       </ul>
-    </section>
-
-    <section class="two-col">
-      <div>
-        <h2>basics</h2>
-        <dl class="kv">
-          <div><dt>name</dt><dd>Luciano</dd></div>
-          <div><dt>goes by</dt><dd>𝔥𝔦𝔪𝔰𝔢𝔩𝔣</dd></div>
-          <div><dt>game</dt><dd>Counter-Strike 1.6</dd></div>
-          <div><dt>music</dt><dd>Alex G</dd></div>
-        </dl>
-      </div>
-
-      <div>
-        <h2>favourites</h2>
-        <dl class="kv">
-          <div><dt>shows</dt><dd>The Mentalist / Dexter</dd></div>
-          <div><dt>game</dt><dd>Counter-Strike 1.6</dd></div>
-          <div><dt>artist</dt><dd>Alex G</dd></div>
-          <div><dt>comfort</dt><dd>my girlfriend</dd></div>
-        </dl>
-      </div>
     </section>
 
     <section>
